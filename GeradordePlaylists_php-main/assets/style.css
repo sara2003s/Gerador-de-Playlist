@@ -1,0 +1,721 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(ellipse at center, #2a4aab 0%, #1F3989 70%);
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main.container {
+    flex: 1;
+    padding: 2rem;
+}
+
+
+/* HEADER.PHP */
+header {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: rgba(0, 0, 0, 0.1); 
+    box-sizing: border-box; 
+}
+
+.header-link {
+    text-decoration: none;
+    color: white;
+    transition: transform 0.2s ease;
+}
+.header-link:hover {
+    transform: scale(1.01); 
+}
+
+header h1 {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    font-size: 40px;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+/* INDEX.PHP */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.container h2 {
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.humores {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 1rem;
+    margin: 20px 0;
+}
+
+.humores button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    border: none;
+    border-radius: 12px;
+    width: 175px;
+    height: 160px;
+    font-size: 1.1rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.humores i {
+    font-size: 40px;
+    transition: 0.2s ease;
+}
+
+.humores h3 {
+    font-weight: 500;
+    font-size: 25px;
+    margin: 0;
+}     
+
+.humores p {
+    font-weight: 400;
+    margin-top: 0px;
+    font-size: 15px;
+}
+
+.humores button:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1); 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+}
+
+/* === CORES BASE === */
+.feliz { background-color: #F59E0B; }
+.triste { background-color: #3B82F6; }
+.foco { background-color: #3EAA9B; }
+.treino { background-color: #EC4899; }
+
+/* === BOTÃO PERSONALIZADO === */
+.humores button.personalizado {
+    background-color: transparent;
+    border: 2px dashed rgba(255, 255, 255, 0.5); 
+    width: 175px;
+    height: 160px;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.5);
+    transition: 0.3s ease;
+}
+.personalizado:hover {
+    transform: scale(1.05);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-style: solid; 
+}
+
+/* === ÍCONES PADRÃO (SEM FILL) === */
+.feliz i::before {
+    content: "\f417"; /* bi-heart */
+}
+.triste i::before {
+    content: "\f5fd"; /* bi-umbrella */
+}
+.foco i::before {
+    content: "\f46b"; /* bi-lightbulb */
+}
+.treino i::before {
+    content: "\f46d"; /* bi-lightning-charge */
+}
+
+/* === AO PASSAR O MOUSE (FILL) === */
+.feliz:hover i::before {
+    content: "\f415"; /* bi-heart-fill */
+}
+.triste:hover i::before {
+    content: "\f5fc"; /* bi-umbrella-fill */
+}
+.foco:hover i::before {
+    content: "\f468"; /* bi-lightbulb-fill */
+}
+.treino:hover i::before {
+    content: "\f46c"; /* bi-lightning-charge-fill */
+}
+
+.filtros {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+    text-align: left;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    transition: all 0.5s ease-in-out;
+    position: relative;
+}
+
+.filtros-visivel {
+    max-height: 1000px; 
+    opacity: 1;
+    padding: 25px; 
+    margin-top: 20px; 
+    overflow: visible;
+    z-index: 5;
+}
+
+.filtros label {
+    display: block;
+    margin-bottom: 15px; 
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase; 
+    color: #ddd; 
+}
+
+.filtros textarea,
+.filtros input,
+.filtros select {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.2); /* Fundo escuro */
+    color: white; /* Texto branco */
+    border: 1px solid #4a64b8;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box; /* Garante que o padding não quebre o layout */
+    transition: all 0.2s ease;
+}
+
+.filtros textarea:focus,
+.filtros input:focus,
+.filtros select:focus {
+    outline: none;
+    border-color: #FFD700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.filtros select {
+    appearance: none; 
+    background-image: url("data:image/svg+xml;charset=UTF8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2712%27%20height%3D%2712%27%20viewBox%3D%270%200%2012%2012%27%3E%3Cpath%20fill%3D%27%23FFF%27%20d%3D%27M6%209L0%203h12L6%209z%27%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 10px;
+}
+
+#valorQuantidade {
+    color: #FFD700; 
+    font-size: 1rem;
+    padding-left: 0.5rem;
+}
+
+input[type="range"] {
+    -webkit-appearance: none; 
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.3); 
+    border: 1px solid #4a64b8;
+    border-radius: 5px;
+    margin-top: 15px; 
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input[type="range"]:focus {
+    border-color: #FFD700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background: #FFD700; 
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #1F3989; 
+    transition: transform 0.1s ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: #FFD700;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #1F3989;
+    transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover,
+input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.1);
+}
+
+/* === ESTILOS DO DROPDOWN PERSONALIZADO === */
+
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: 0px;
+}
+
+.custom-select-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white;
+    border: 1px solid #4a64b8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    margin: 8px 0px 15px 0px;
+}
+
+.custom-select-trigger .arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+    transition: all 0.2s ease;
+}
+
+.custom-options {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background-color: #1E2A78; 
+    border: 1px solid #4a64b8;
+    border-radius: 8px;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    max-height: 200px; 
+    overflow-y: auto;
+}
+
+.custom-option {
+    display: block;
+    padding: 12px;
+    color: white;
+    cursor: pointer;
+}
+
+.custom-option:hover {
+    background-color: #FFD700;
+    color: #1E2A78; 
+}
+
+.custom-select-wrapper.open .custom-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.custom-select-wrapper.open .custom-select-trigger {
+    border-color: #FFD700; 
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.custom-select-wrapper.open .arrow {
+    transform: rotate(180deg);
+}
+
+.gerar-btn {
+    background-color: #FFD700;
+    color: #1E2A78;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-top: 15px; 
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%; 
+    font-size: 1.1rem;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.gerar-btn:hover {
+    background-color: #FFE55C;
+    transform: scale(1.02);
+}
+
+.playlists-salvas {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    text-align: left;
+}
+
+.playlists-salvas li {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+}
+
+.playlists-salvas li:hover {
+    border-color: #FFD700;
+    transform: translateX(5px);
+}
+
+.playlists-salvas li strong {
+    color: #FFD700;
+    font-size: 1.2rem;
+}
+
+.playlists-salvas li p {
+    margin: 5px 0;
+    color: #eee;
+}
+
+.playlists-salvas li em {
+    font-size: 0.8rem;
+    color: #ccc;
+    font-style: normal;
+}
+
+#campoBuscaPlaylist {
+    width: 100%;
+    padding: 12px;
+    margin-top: 0rem; 
+    margin-bottom: 1rem;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white;
+    border: 1px solid #4a64b8;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+#campoBuscaPlaylist:focus {
+    outline: none;
+    border-color: #FFD700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+/* GERAR.PHP */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.playlist {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+    text-align: left;
+    opacity: 1;
+    max-height: none;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.musica {
+    background-color: rgba(0, 0, 0, 0.3); 
+    border-radius: 8px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px 20px; 
+    margin-bottom: 0;
+    animation: fadeIn 0.5s ease-out forwards;
+    opacity: 0;
+    animation-delay: var(--delay, 0s);
+}
+
+.musica-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.musica-info strong {
+    font-size: 1.1rem;
+    color: white;
+}
+
+.musica-info span {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.musica-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background-color: #FFD700; 
+    color: #1E2A78; 
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.5rem; 
+    transition: all 0.2s ease;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+.musica-link:hover {
+    background-color: #FFE55C;
+    transform: scale(1.1);
+    color: #1E2A78;
+}
+
+.salvar-form {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid #FFD700; /* Borda amarela para destacar */
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.salvar-form h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #FFD700;
+}
+
+.salvar-form label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #ddd;
+}
+
+/* Reutilizando estilos dos inputs dos filtros */
+.salvar-form input[type="text"],
+.salvar-form textarea {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white;
+    border: 1px solid #4a64b8;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.salvar-form input[type="text"]:focus,
+.salvar-form textarea:focus {
+    outline: none;
+    border-color: #FFD700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.salvar-form textarea {
+    resize: vertical;
+}
+
+.salvar-btn {
+    background-color: #3B82F6; /* Um azul diferente */
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.salvar-btn:hover {
+    background-color: #2563EB;
+    transform: scale(1.02);
+}
+
+.voltar-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: #FFD700;
+    color: #1E2A78;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.voltar-btn:hover {
+    background-color: #FFE55C;
+}
+
+
+/* FOOTER.PHP */
+footer {
+    width: 100%;
+    padding: 2rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: rgba(0, 0, 0, 0.1); 
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0.3rem 0;
+}
+
+/* Para telas Médias (Tablets e Notebooks Pequenos) */
+/* (Entre 769px e 992px) */
+@media (min-width: 769px) and (max-width: 992px) {
+    header h1 {
+        font-size: 32px; 
+    }
+
+    .humores {
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+
+    .humores button {
+        width: 45%; 
+        max-width: 280px; 
+        height: auto;
+        padding: 20px;
+    }
+
+    .humores button.personalizado {
+        width: 45%;
+        max-width: 280px;
+        height: 80px; 
+    }
+
+    .filtros-visivel {
+        padding: 20px;
+    }
+}
+
+/* === RESPONSIVO: ESTILOS PARA TELAS MENORES QUE 768PX === */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 28px; 
+        gap: 0.5rem;
+    }
+
+    header p {
+        font-size: 16px;
+        padding: 0 1rem; 
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .container h2 {
+        font-size: 24px;
+    }
+
+    .humores {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center; 
+    }
+
+    .humores button {
+        width: 100%; 
+        max-width: 350px; 
+        height: auto; 
+        padding: 20px; 
+    }
+
+    .humores button.personalizado {
+        height: 80px;
+        font-size: 2rem;
+    }
+
+    .playlist {
+        padding: 10px; 
+        gap: 8px; 
+    }
+
+    .musica {
+        padding: 10px 15px;
+    }
+
+    .musica-info strong {
+        font-size: 1rem; 
+    }
+
+    .musica-info span {
+        font-size: 0.8rem; 
+    }
+
+    .musica-link {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem; 
+    }
+
+    .salvar-form {
+        padding: 15px;
+    }
+
+    .salvar-form h3 {
+        font-size: 1.2rem;
+    }
+}
